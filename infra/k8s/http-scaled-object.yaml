@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: jolly-mclean-35f5d875bd-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-b0e446-coll-a2212fd0834442d8900183df48aac271/ # e.g. /infallible-naveen-... jolly-mclean-35f5d875bd/
+  scaleTargetRef:
+    name: jolly-mclean-35f5d875bd-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: jolly-mclean-35f5d875bd-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

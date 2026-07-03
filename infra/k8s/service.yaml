@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jolly-mclean-35f5d875bd-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: jolly-mclean-35f5d875bd
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
